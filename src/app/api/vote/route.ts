@@ -1,17 +1,18 @@
 import { NextResponse } from 'next/server';
-
-let bullish = 0;
-let bearish = 0;
+import { readVotes, writeVotes } from './store';
 
 export async function GET() {
-  return NextResponse.json({ bullish, bearish });
+      return NextResponse.json(readVotes());
 }
 
 export async function POST(req: Request) {
-  const { type } = await req.json();
+      const { type } = await req.json();
+        const votes = readVotes();
 
-  if (type === 'bullish') bullish++;
-  if (type === 'bearish') bearish++;
+          if (type === 'bullish') votes.bullish++;
+            if (type === 'bearish') votes.bearish++;
 
-  return NextResponse.json({ ok: true });
+              writeVotes(votes);
+
+                return NextResponse.json(votes);
 }

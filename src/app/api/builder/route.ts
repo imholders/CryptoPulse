@@ -1,15 +1,26 @@
 import { NextResponse } from 'next/server';
 
-const builders = [
-  { username: 'vitalik' },
-  { username: 'dwr' },
-  { username: 'danromero' },
-  { username: 'jessepollak' },
-];
-
 export async function GET() {
-  const random =
-    builders[Math.floor(Math.random() * builders.length)];
+      const res = await fetch(
+            'https://api.talentprotocol.com/api/v2/users?limit=10&sort=score',
+                {
+                          headers: {
+                                    Authorization: `Bearer ${process.env.TALENT_PROTOCOL_API_KEY}`,
+                          },
+                }
+      );
 
-  return NextResponse.json(random);
+        if (!res.ok) {
+                return NextResponse.json({ username: 'unknown' });
+        }
+
+          const data = await res.json();
+
+            const users = data?.data ?? [];
+              const random = users[Math.floor(Math.random() * users.length)];
+
+                return NextResponse.json({
+                        username: random?.username ?? 'anonymous',
+                            score: random?.score ?? 0,
+                });
 }

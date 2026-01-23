@@ -1,0 +1,9 @@
+{
+      "name": "Crypto Pulse",
+        "description": "Daily crypto signal + poll",
+          "frames": {
+                "vNext": {
+                          "endpoint": "/api/frame"
+                }
+          }
+}

@@ -3,58 +3,68 @@
 import { useEffect, useState } from 'react';
 
 export default function Home() {
-  const [news, setNews] = useState<any>(null);
-  const [gas, setGas] = useState<string>('');
-  const [builder, setBuilder] = useState<any>(null);
-  const [vote, setVote] = useState<any>(null);
+      const [news, setNews] = useState<any>();
+        const [gas, setGas] = useState('');
+          const [builder, setBuilder] = useState<any>();
+            const [vote, setVote] = useState<any>();
 
-  useEffect(() => {
-    fetch('/api/news').then(r => r.json()).then(setNews);
-    fetch('/api/eth').then(r => r.json()).then(d => setGas(d.gas));
-    fetch('/api/builder').then(r => r.json()).then(setBuilder);
-    fetch('/api/vote').then(r => r.json()).then(setVote);
-  }, []);
+              const load = async () => {
+                    setNews(await (await fetch('/api/news')).json());
+                        setGas((await (await fetch('/api/eth')).json()).gas);
+                            setBuilder(await (await fetch('/api/builder')).json());
+                                setVote(await (await fetch('/api/vote')).json());
+              };
 
-  const sendVote = async (type: 'bullish' | 'bearish') => {
-    await fetch('/api/vote', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type }),
-    });
+                useEffect(() => {
+                        load();
+                }, []);
 
-    const res = await fetch('/api/vote');
-    setVote(await res.json());
-  };
+                  const voteNow = async (type: string) => {
+                        await fetch('/api/vote', {
+                                  method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                              body: JSON.stringify({ type }),
+                        });
+                            load();
+                  };
 
-  return (
-    <main className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold">Crypto Pulse</h1>
+                    return (
+                            <main className="max-w-md mx-auto p-6 space-y-6">
+                                  <h1 className="text-3xl font-bold">Crypto Pulse</h1>
 
-      {news && <p>📰 {news.title}</p>}
-      {gas && <p>⛽ ETH Gas: {gas} gwei</p>}
-      {builder && <p>👤 Builder Highlight: @{builder.username}</p>}
+                                        <div className="bg-zinc-900 p-4 rounded">
+                                                📰 {news?.title}
+                                                      </div>
 
-      <div className="flex gap-3">
-        <button
-          onClick={() => sendVote('bullish')}
-          className="px-4 py-2 bg-green-600 text-white rounded"
-        >
-          🚀 Bullish
-        </button>
+                                                            <div className="bg-zinc-900 p-4 rounded">
+                                                                    ⛽ ETH Gas: <b>{gas}</b> gwei
+                                                                          </div>
 
-        <button
-          onClick={() => sendVote('bearish')}
-          className="px-4 py-2 bg-red-600 text-white rounded"
-        >
-          🐻 Bearish
-        </button>
-      </div>
+                                                                                <div className="bg-zinc-900 p-4 rounded">
+                                                                                        👤 Builder: @{builder?.username}  
+                                                                                                <div className="text-xs opacity-70">
+                                                                                                          Score: {builder?.score}
+                                                                                                                  </div>
+                                                                                                                        </div>
 
-      {vote && (
-        <p className="text-sm">
-          Results — Bullish: {vote.bullish} | Bearish: {vote.bearish}
-        </p>
-      )}
-    </main>
-  );
+                                                                                                                              <div className="flex gap-3">
+                                                                                                                                      <button
+                                                                                                                                                onClick={() => voteNow('bullish')}
+                                                                                                                                                          className="flex-1 bg-green-600 py-2 rounded"
+                                                                                                                                                                  >
+                                                                                                                                                                            🚀 Bullish
+                                                                                                                                                                                    </button>
+                                                                                                                                                                                            <button
+                                                                                                                                                                                                      onClick={() => voteNow('bearish')}
+                                                                                                                                                                                                                className="flex-1 bg-red-600 py-2 rounded"
+                                                                                                                                                                                                                        >
+                                                                                                                                                                                                                                  🐻 Bearish
+                                                                                                                                                                                                                                          </button>
+                                                                                                                                                                                                                                                </div>
+
+                                                                                                                                                                                                                                                      <div className="text-sm text-center opacity-80">
+                                                                                                                                                                                                                                                              Bullish: {vote?.bullish} | Bearish: {vote?.bearish}
+                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                        </main>
+                    );
 }
