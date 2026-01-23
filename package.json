@@ -45,7 +45,7 @@
   "dependencies": {
     "dotenv": "^16.4.7",
     "inquirer": "^13.2.1",
-    "viem": "^2.43.3"
+    "viem": "^2.44.4"
   },
   "devDependencies": {
     "@neynar/nodejs-sdk": "^3.125.0",
