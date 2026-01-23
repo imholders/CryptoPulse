@@ -63,9 +63,13 @@ export async function sendNeynarMiniAppNotification({
       notification 
     });
 
-    if (result.notification_deliveries.length > 0) {
+    // Handle the response - cast to any to access the property
+    const resultAny = result as any;
+    const deliveries = Array.isArray(resultAny) ? resultAny : resultAny?.result || [];
+    
+    if (deliveries.length > 0) {
       return { state: "success" };
-    } else if (result.notification_deliveries.length === 0) {
+    } else if (deliveries.length === 0) {
       return { state: "no_token" };
     } else {
       return { state: "error", error: result || "Unknown error" };
