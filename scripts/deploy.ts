@@ -716,7 +716,8 @@ async function deployToVercel(useGitHub = false): Promise<void> {
     if (vercelClient) {
       try {
         const projects = await vercelClient.projects.getProjects({});
-        const project = projects.projects.find(
+        const projectsList = Array.isArray(projects) ? projects : projects.projects || [];
+        const project = projectsList.find(
           (p: any) => p.id === projectId || p.name === projectId,
         );
         if (project) {

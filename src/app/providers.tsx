@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import type { Session } from 'next-auth';
 import { MiniAppProvider } from '@neynar/react';
 import { SafeFarcasterSolanaProvider } from '~/components/providers/SafeFarcasterSolanaProvider';
 import { ANALYTICS_ENABLED, RETURN_URL } from '~/lib/constants';
@@ -13,8 +14,10 @@ const WagmiProvider = dynamic(
 );
 
 export function Providers({
+  session,
   children,
 }: {
+  session?: Session | null;
   children: React.ReactNode;
 }) {
   const solanaEndpoint =
