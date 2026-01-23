@@ -64,7 +64,7 @@
     "tailwindcss": "^3.4.19",
     "tailwindcss-animate": "^1.0.7",
     "viem": "^2.43.3",
-    "wagmi": "^3.4.1"
+    "wagmi": "^2.14.1"
   },
   "devDependencies": {
     "@neynar/nodejs-sdk": "^2.19.0",
