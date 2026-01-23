@@ -80,7 +80,7 @@
     "@neynar/nodejs-sdk": "^3.125.0",
     "@types/node": "^22.13.10",
     "@types/react": "19.2.9",
-    "typescript": "^5.9.3"
+    "typescript": "^5.8.3"
   },
   "overrides": {
     "chalk": "5.3.0",
