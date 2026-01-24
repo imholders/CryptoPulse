@@ -6,13 +6,13 @@
   },
   "miniapp": {
     "version": "1",
-    "name": "Crypto Pulse",
+    "name": "Starter Kit",
+    "homeUrl": "https://crypto-pulse-one-alpha.vercel.app",
     "iconUrl": "https://crypto-pulse-one-alpha.vercel.app/icon.png",
-    "homeUrl": "https://crypto-pulse-one-alpha.vercel.app/",
     "imageUrl": "https://crypto-pulse-one-alpha.vercel.app/api/opengraph-image",
-    "buttonTitle": "Launch Crypto Pulse",
+    "buttonTitle": "Launch Mini App",
     "splashImageUrl": "https://crypto-pulse-one-alpha.vercel.app/splash.png",
-    "splashBackgroundColor": "#0f172a",
-    "webhookUrl": "https://crypto-pulse-one-alpha.vercel.app/api/webhook"
+    "splashBackgroundColor": "#f7f7f7",
+    "webhookUrl": "https://api.neynar.com/f/app/4395-53dd-dde6-47b0-9814-1ab758bd005d/event"
   }
 }
