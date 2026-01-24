@@ -11,7 +11,7 @@ export default function MiniAppPage() {
   return (
     <main style={{ padding: 24 }}>
       <h1>Crypto Pulse</h1>
-      <p>Crypto insights in Farcaster Mini App</p>
+      <p>Mini App ready 🚀</p>
     </main>
   );
 }
