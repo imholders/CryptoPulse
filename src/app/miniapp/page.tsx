@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { sdk } from "@farcaster/miniapp-sdk";
 
-export default function MiniApp() {
+export default function MiniAppPage() {
   useEffect(() => {
     sdk.actions.ready();
   }, []);
@@ -11,7 +11,7 @@ export default function MiniApp() {
   return (
     <main style={{ padding: 24 }}>
       <h1>Crypto Pulse</h1>
-      <p>Mini App is ready</p>
+      <p>Crypto insights in Farcaster Mini App</p>
     </main>
   );
 }
