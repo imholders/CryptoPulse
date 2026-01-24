@@ -6,7 +6,7 @@
   },
   "miniapp": {
     "version": "1",
-    "name": "Starter Kit",
+    "name": "Crypto Pulse",
     "homeUrl": "https://crypto-pulse-one-alpha.vercel.app",
     "iconUrl": "https://crypto-pulse-one-alpha.vercel.app/icon.png",
     "imageUrl": "https://crypto-pulse-one-alpha.vercel.app/api/opengraph-image",
