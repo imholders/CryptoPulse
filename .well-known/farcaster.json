@@ -10,7 +10,7 @@
     "homeUrl": "https://crypto-pulse-one-alpha.vercel.app",
     "iconUrl": "https://crypto-pulse-one-alpha.vercel.app/icon.png",
     "imageUrl": "https://crypto-pulse-one-alpha.vercel.app/api/opengraph-image",
-    "buttonTitle": "Open Crypto Pulse",
+    "buttonTitle": "Launch Mini App",
     "splashImageUrl": "https://crypto-pulse-one-alpha.vercel.app/splash.png",
     "splashBackgroundColor": "#f7f7f7",
     "webhookUrl": "https://api.neynar.com/f/app/4395-53dd-dde6-47b0-9814-1ab758bd005d/event"
