@@ -1,26 +1,17 @@
-import type { Metadata } from "next";
+"use client";
 
-const DOMAIN = "https://crypto-pulse-one-alpha.vercel.app";
-
-export const metadata: Metadata = {
-  title: "CryptoPulse Mini App",
-  description: "CryptoPulse Farcaster Mini App",
-  openGraph: {
-    title: "CryptoPulse",
-    description: "Vote & explore crypto sentiment",
-    images: [
-      {
-        url: `${DOMAIN}/splash.png`,
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  other: {
-    "fc:miniapp": "v1",
-  },
-};
+import { useEffect } from "react";
+import { sdk } from "@farcaster/miniapp-sdk";
 
 export default function MiniAppPage() {
-  return <div>CryptoPulse Mini App</div>;
+  useEffect(() => {
+    sdk.actions.ready();
+  }, []);
+
+  return (
+    <div style={{ padding: 24 }}>
+      <h1>CryptoPulse Mini App</h1>
+      <p>Mini App is ready 🚀</p>
+    </div>
+  );
 }
